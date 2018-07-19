@@ -8,8 +8,9 @@ const concat = require('gulp-concat')
 
 gulp.task('vendor:scripts', () =>
   gulp.src([
-	// You'll have to include your dependencies manually here and restart the server
-	// too manual? Boring? well there's webpack for that but you don't want that, lol
+	// You'll have to include your dependencies manually
+	// here and restart the server too manual? Boring?
+	// Well there's webpack for that but you don't want that, lol
     'node_modules/jquery/dist/jquery.js',
   ])
     .pipe(concat('vendors.js'))
@@ -17,6 +18,9 @@ gulp.task('vendor:scripts', () =>
 )
 
 gulp.task('custom:scripts', () =>
+  // things might not work as expected since files get included
+  // in alphabetic order, so it's easier to name them:
+  // 01-foo.js 02-bar.js 03-baz.js etc
   gulp.src('src/assets/js/**/*.js')
     .pipe(concat('custom.js'))
     .pipe(gulp.dest('dist/assets/js'))
