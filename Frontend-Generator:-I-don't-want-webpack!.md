@@ -28,3 +28,5 @@ gulp.task('custom:scripts', () =>
 
 gulp.task('scripts', gulp.series('vendor:scripts', 'custom:scripts'))
 ```
+
+Don't forget to reference those files on your html files or if you're using pug on the primary layout.
